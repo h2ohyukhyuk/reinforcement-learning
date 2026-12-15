@@ -21,7 +21,7 @@ def test_render():
     env = gym.make("CartPole-v1", render_mode="human")
 
     #path_model = './cart-pole-exam.pth'
-    path_model = './cart-pole-plus.pth'
+    path_model = 'cart-pole-plus.pth'
     policy_net.load_state_dict(torch.load(path_model))
     policy_net.eval()
 
