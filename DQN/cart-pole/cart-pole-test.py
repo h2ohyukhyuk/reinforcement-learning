@@ -4,6 +4,13 @@ import random
 import torch
 from net import DQN
 
+print(torch.__version__)
+print(torch.version.cuda)
+print(torch.cuda.is_available())
+
+if torch.cuda.is_available():
+    print(torch.cuda.get_device_name(0))
+
 env = gym.make("CartPole-v1")
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -22,7 +29,7 @@ def test_render():
 
     #path_model = './cart-pole-exam.pth'
     path_model = 'cart-pole-plus.pth'
-    policy_net.load_state_dict(torch.load(path_model))
+    policy_net.load_state_dict(torch.load(path_model, map_location=device))
     policy_net.eval()
 
     for i in range(100000):
